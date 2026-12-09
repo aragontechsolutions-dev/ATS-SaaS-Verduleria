@@ -1,6 +1,7 @@
 import { ForbiddenException, Injectable, Logger } from '@nestjs/common';
 import { ModuleKey, SubscriptionStatus } from '@ats/database';
 import { PrismaService } from '../prisma/prisma.service';
+import { MODULE_CATALOG } from './module-catalog';
 
 /** Límites efectivos de un tenant (null = ilimitado). */
 export interface EntitlementLimits {
@@ -98,7 +99,8 @@ export class EntitlementsService {
   /** Lanza ForbiddenException si el tenant no tiene el módulo. */
   async assertModule(tenantId: string, module: ModuleKey): Promise<void> {
     if (!(await this.hasModule(tenantId, module))) {
-      throw new ForbiddenException(`Tu plan no incluye el módulo "${module}".`);
+      const nombre = MODULE_CATALOG[module]?.nombre ?? module;
+      throw new ForbiddenException(`Tu plan no incluye ${nombre}. Para usarlo, pasate a un plan superior.`);
     }
   }
 
