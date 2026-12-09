@@ -479,11 +479,11 @@ model Subscription {
   overrideMaxProductos       Int?
   overrideMaxDispositivosPos Int?
 
-  /// Descuento/cupón sobre el precio del plan (ej. promo Fundadores 50%).
+  /// Descuento/cupón sobre el precio del plan (acuerdos comerciales puntuales).
   /// Se aplica a las facturas cuyo período sea <= descuentoHasta (o siempre si es null).
   descuentoPct    Int? // 1-100; null o 0 = sin descuento
   descuentoHasta  DateTime? // vigencia del descuento (null = sin vencimiento)
-  descuentoMotivo String? // etiqueta ("Fundadores Maldonado 50%")
+  descuentoMotivo String? // etiqueta (ej. "Acuerdo comercial")
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

@@ -102,7 +102,7 @@ export const TERMINOS: LegalDoc = {
         `Los planes vigentes y sus precios se publican en el sitio de Aragon. Los precios están expresados en pesos uruguayos y ${PRECIOS_INCLUYEN_IVA ? 'incluyen IVA' : 'no incluyen IVA, que se agrega en la factura'}.`,
         'La suscripción se factura por mes. La factura de cada período vence el día 10 del mes correspondiente y se paga por los medios que Aragon indique.',
         'Los complementos, como la facturación electrónica, se cobran aparte según lo acordado con el Cliente.',
-        'Las promociones (por ejemplo, descuentos para clientes fundadores) se rigen por las condiciones comunicadas al ofrecerlas.',
+        'Las promociones o condiciones especiales que Aragon ofrezca se rigen por lo comunicado al ofrecerlas.',
         'Aragon puede actualizar los precios avisando al Cliente con al menos 30 días de anticipación. Si el Cliente no acepta el nuevo precio, puede cancelar antes de que entre en vigencia.',
       ],
     },

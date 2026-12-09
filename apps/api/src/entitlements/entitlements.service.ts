@@ -26,7 +26,7 @@ const SIN_MODULOS: EntitlementLimits = {
   maxDispositivosPos: null,
 };
 
-type LimitKey = keyof EntitlementLimits;
+export type LimitKey = keyof EntitlementLimits;
 
 /**
  * Resuelve los derechos (módulos + límites) de un tenant a partir de su
@@ -102,15 +102,32 @@ export class EntitlementsService {
     }
   }
 
+  /** Límite del plan para un recurso (null = ilimitado). */
+  async getLimit(tenantId: string, limit: LimitKey): Promise<number | null> {
+    const ent = await this.resolve(tenantId);
+    return ent.limits[limit];
+  }
+
   /**
-   * Verifica un límite antes de crear un recurso. `cantidadActual` es el conteo
-   * existente; se puede crear si actual + 1 <= límite (o si es ilimitado).
+   * Verifica un límite antes de crear (o reactivar) un recurso. `cantidadActual`
+   * es el conteo existente; se puede si actual + 1 <= límite (o si es ilimitado).
    */
   async assertWithinLimit(tenantId: string, limit: LimitKey, cantidadActual: number): Promise<void> {
-    const ent = await this.resolve(tenantId);
-    const max = ent.limits[limit];
+    const max = await this.getLimit(tenantId, limit);
     if (max !== null && cantidadActual + 1 > max) {
-      throw new ForbiddenException(`Alcanzaste el límite de tu plan para "${limit}" (${max}).`);
+      throw new ForbiddenException(limiteAlcanzado(limit, max));
     }
   }
+}
+
+const LIMIT_LABEL: Record<LimitKey, string> = {
+  maxUsuarios: 'usuarios activos',
+  maxSucursales: 'sucursales',
+  maxProductos: 'productos activos',
+  maxDispositivosPos: 'cajas',
+};
+
+/** Mensaje para el cliente cuando llega al tope de su plan. */
+export function limiteAlcanzado(limit: LimitKey, max: number): string {
+  return `Tu plan permite hasta ${max} ${LIMIT_LABEL[limit]}. Para sumar más, pasate a un plan superior.`;
 }

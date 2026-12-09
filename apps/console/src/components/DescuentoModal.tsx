@@ -16,9 +16,9 @@ function enMeses(n: number): string {
 }
 
 export function DescuentoModal({ tenant, onClose, onSaved }: Props) {
-  const [pct, setPct] = useState(tenant.descuento?.pct ?? 50);
-  const [hasta, setHasta] = useState(tenant.descuento?.hasta ?? enMeses(12));
-  const [motivo, setMotivo] = useState(tenant.descuento?.motivo ?? 'Fundadores de Maldonado');
+  const [pct, setPct] = useState(tenant.descuento?.pct ?? 10);
+  const [hasta, setHasta] = useState(tenant.descuento?.hasta ?? enMeses(3));
+  const [motivo, setMotivo] = useState(tenant.descuento?.motivo ?? '');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -39,12 +39,7 @@ export function DescuentoModal({ tenant, onClose, onSaved }: Props) {
     <div className="modal-backdrop" onClick={onClose}>
       <div className="modal" onClick={(e) => e.stopPropagation()}>
         <h3>Descuento · {tenant.nombre}</h3>
-        <p className="muted">Se aplica sobre el precio del plan al generar cada factura, mientras esté vigente.</p>
-
-        <button type="button" className="btn btn--ghost btn--sm" style={{ alignSelf: 'flex-start' }}
-          onClick={() => { setPct(50); setHasta(enMeses(12)); setMotivo('Fundadores de Maldonado'); }}>
-          🎉 Preset: Fundadores 50% · 12 meses
-        </button>
+        <p className="muted">Se aplica sobre el precio del plan al generar cada factura, mientras esté vigente. Usalo para acuerdos puntuales.</p>
 
         <div className="row2">
           <label className="field">
@@ -58,7 +53,7 @@ export function DescuentoModal({ tenant, onClose, onSaved }: Props) {
         </div>
         <label className="field">
           Motivo
-          <input value={motivo} onChange={(e) => setMotivo(e.target.value)} placeholder="Ej.: Fundadores de Maldonado" />
+          <input value={motivo} onChange={(e) => setMotivo(e.target.value)} placeholder="Ej.: acuerdo comercial" />
         </label>
         <p className="muted" style={{ fontSize: 12.5 }}>
           Dejá "Vigente hasta" vacío para un descuento sin vencimiento. El % se aplica a las facturas cuyo período esté dentro de la vigencia.
