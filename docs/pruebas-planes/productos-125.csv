@@ -1,0 +1,126 @@
+nombre,precio,categoria,unidad,pesable,plu
+Tomate perita,89,Verduras,kg,si,1
+Tomate redondo,85,Verduras,kg,si,2
+Tomate cherry,160,Verduras,kg,si,3
+Papa blanca,49,Verduras,kg,si,4
+Papa rosada,55,Verduras,kg,si,5
+Boniato,62,Verduras,kg,si,6
+Cebolla,48,Verduras,kg,si,7
+Cebolla morada,68,Verduras,kg,si,8
+Morrón rojo,190,Verduras,kg,si,9
+Morrón verde,150,Verduras,kg,si,10
+Morrón amarillo,220,Verduras,kg,si,11
+Zanahoria,55,Verduras,kg,si,12
+Zapallo kabutiá,45,Verduras,unidad,no,13
+Zapallito,95,Verduras,kg,si,14
+Zucchini,120,Verduras,kg,si,15
+Berenjena,110,Verduras,kg,si,16
+Pepino,95,Verduras,unidad,no,17
+Choclo,40,Verduras,unidad,no,18
+Remolacha,58,Verduras,atado,no,19
+Ajo,260,Verduras,kg,si,20
+Puerro,70,Verduras,atado,no,21
+Apio,60,Verduras,atado,no,22
+Hinojo,90,Verduras,kg,si,23
+Brócoli,120,Verduras,unidad,no,24
+Coliflor,95,Verduras,unidad,no,25
+Repollo,50,Verduras,unidad,no,26
+Repollo colorado,65,Verduras,unidad,no,27
+Chaucha,180,Verduras,kg,si,28
+Arvejas frescas,210,Verduras,kg,si,29
+Rabanito,55,Verduras,atado,no,30
+Nabo,60,Verduras,kg,si,31
+Jengibre,380,Verduras,kg,si,32
+Champiñón,420,Verduras,kg,si,33
+Palta,290,Verduras,unidad,no,34
+Calabacín,75,Verduras,kg,si,35
+Mandioca,85,Verduras,kg,si,36
+Batata morada,80,Verduras,kg,si,37
+Ají picante,350,Verduras,kg,si,38
+Cebolla de verdeo,45,Verduras,atado,no,39
+Espárrago,480,Verduras,atado,no,40
+Lechuga mantecosa,45,Hojas y hierbas,unidad,no,41
+Lechuga crespa,42,Hojas y hierbas,unidad,no,42
+Lechuga morada,48,Hojas y hierbas,unidad,no,43
+Rúcula,55,Hojas y hierbas,atado,no,44
+Espinaca,60,Hojas y hierbas,atado,no,45
+Acelga,40,Hojas y hierbas,atado,no,46
+Perejil,30,Hojas y hierbas,atado,no,47
+Cilantro,35,Hojas y hierbas,atado,no,48
+Albahaca,45,Hojas y hierbas,atado,no,49
+Menta,40,Hojas y hierbas,atado,no,50
+Romero,40,Hojas y hierbas,atado,no,51
+Orégano fresco,45,Hojas y hierbas,atado,no,52
+Ciboulette,50,Hojas y hierbas,atado,no,53
+Kale,75,Hojas y hierbas,atado,no,54
+Berro,50,Hojas y hierbas,atado,no,55
+Banana,72,Frutas,kg,si,56
+Manzana roja,98,Frutas,kg,si,57
+Manzana verde,110,Frutas,kg,si,58
+Pera,105,Frutas,kg,si,59
+Naranja,60,Frutas,kg,si,60
+Naranja de jugo,55,Frutas,kg,si,61
+Mandarina,75,Frutas,kg,si,62
+Limón,80,Frutas,kg,si,63
+Pomelo,65,Frutas,unidad,no,64
+Kiwi,190,Frutas,kg,si,65
+Frutilla,320,Frutas,kg,si,66
+Uva blanca,240,Frutas,kg,si,67
+Uva negra,250,Frutas,kg,si,68
+Durazno,150,Frutas,kg,si,69
+Ciruela,140,Frutas,kg,si,70
+Damasco,210,Frutas,kg,si,71
+Melón,85,Frutas,unidad,no,72
+Sandía,45,Frutas,unidad,no,73
+Ananá,140,Frutas,unidad,no,74
+Mango,230,Frutas,unidad,no,75
+Maracuyá,290,Frutas,kg,si,76
+Higo,260,Frutas,kg,si,77
+Arándano,590,Frutas,kg,si,78
+Cereza,680,Frutas,kg,si,79
+Membrillo,95,Frutas,kg,si,80
+Granada,220,Frutas,unidad,no,81
+Frambuesa,720,Frutas,kg,si,82
+Nectarina,170,Frutas,kg,si,83
+Pelón,160,Frutas,kg,si,84
+Coco,160,Frutas,unidad,no,85
+Huevos x6,95,Huevos,unidad,no,86
+Huevos x12,180,Huevos,unidad,no,87
+Huevos x30,420,Huevos,unidad,no,88
+Huevos de campo x12,230,Huevos,unidad,no,89
+Nueces 100 g,120,Frutos secos,unidad,no,90
+Almendras 100 g,150,Frutos secos,unidad,no,91
+Maní tostado 200 g,95,Frutos secos,unidad,no,92
+Pasas de uva 200 g,90,Frutos secos,unidad,no,93
+Castañas de cajú 100 g,170,Frutos secos,unidad,no,94
+Mix de frutos secos 200 g,210,Frutos secos,unidad,no,95
+Ciruela pasa 200 g,120,Frutos secos,unidad,no,96
+Dátiles 200 g,160,Frutos secos,unidad,no,97
+Semillas de girasol 200 g,85,Frutos secos,unidad,no,98
+Semillas de chía 200 g,110,Frutos secos,unidad,no,99
+Agua mineral 2 L,65,Almacén,unidad,no,100
+Agua con gas 2 L,65,Almacén,unidad,no,101
+Jugo de naranja 1 L,140,Almacén,unidad,no,102
+Dulce de membrillo 500 g,120,Almacén,unidad,no,103
+Dulce de batata 500 g,110,Almacén,unidad,no,104
+Miel 500 g,290,Almacén,unidad,no,105
+Aceite de oliva 500 ml,390,Almacén,unidad,no,106
+Vinagre 1 L,85,Almacén,unidad,no,107
+Sal fina 1 kg,45,Almacén,unidad,no,108
+Azúcar 1 kg,65,Almacén,unidad,no,109
+Yerba 1 kg,280,Almacén,unidad,no,110
+Arroz 1 kg,75,Almacén,unidad,no,111
+Lentejas 500 g,95,Almacén,unidad,no,112
+Garbanzos 500 g,105,Almacén,unidad,no,113
+Porotos 500 g,95,Almacén,unidad,no,114
+Harina 1 kg,55,Almacén,unidad,no,115
+Pan casero,90,Almacén,unidad,no,116
+Mermelada de frutilla 400 g,150,Almacén,unidad,no,117
+Queso rallado 150 g,160,Almacén,unidad,no,118
+Leña bolsa,250,Almacén,unidad,no,119
+Carbón 4 kg,310,Almacén,unidad,no,120
+Bolsa de residuos,80,Almacén,unidad,no,121
+Servilletas,45,Almacén,unidad,no,122
+Fósforos,25,Almacén,unidad,no,123
+Pimienta 50 g,70,Almacén,unidad,no,124
+Comino 50 g,70,Almacén,unidad,no,125
