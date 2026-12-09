@@ -1,0 +1,37 @@
+/* Identidad Aragon Verdulería para piezas impresas y redes (luz fija: se imprime). */
+@font-face { font-family: 'Poppins'; font-weight: 500; src: url('fonts/poppins-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-weight: 600; src: url('fonts/poppins-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-weight: 700; src: url('fonts/poppins-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-weight: 800; src: url('fonts/poppins-latin-800-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 400; src: url('fonts/inter-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 500; src: url('fonts/inter-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 600; src: url('fonts/inter-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 700; src: url('fonts/inter-latin-700-normal.woff2') format('woff2'); }
+
+:root {
+  --teal: #0F8A7C;
+  --teal-deep: #0A5A52;
+  --night: #06231F;
+  --lime: #9BE84F;
+  --lime-ink: #4E8F16;
+  --ink: #13201A;
+  --ink-soft: #35443C;
+  --muted: #5C6A61;
+  --bg: #F3F6F0;
+  --leaf: #EBF1E6;
+  --line: #DBE4D8;
+  --head: 'Poppins', system-ui, sans-serif;
+  --body: 'Inter', system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: var(--body); color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+h1, h2, h3 { font-family: var(--head); margin: 0; letter-spacing: -0.02em; line-height: 1.08; text-wrap: balance; }
+p { margin: 0; }
+.mark { display: flex; align-items: center; gap: 10px; }
+.mark__a { width: 1.9em; height: 1.9em; border-radius: .52em; background: linear-gradient(140deg, var(--teal), var(--lime)); color: var(--night); display: grid; place-items: center; font-family: var(--head); font-weight: 800; flex: none; }
+.mark__n { font-family: var(--head); font-weight: 700; line-height: 1.1; }
+.mark__n small { display: block; font-family: var(--body); font-weight: 600; font-size: .58em; letter-spacing: .14em; text-transform: uppercase; opacity: .7; margin-top: 2px; }
+.shot { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 1px 2px rgba(16,40,30,.08), 0 18px 40px -22px rgba(16,40,30,.45); }
+.tabnum { font-variant-numeric: tabular-nums; }

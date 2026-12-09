@@ -1,0 +1,243 @@
+<title>Guía comercial Aragon</title>
+<meta name="claude:search" content="Guía de ventas para Aragon Verdulería: plantillas de mensajes de WhatsApp listas para copiar, guion de visita a verdulerías, respuestas a objeciones, guion de video y textos para redes. Se ve como una conversación de WhatsApp con burbujas y botones Copiar, con las piezas impresas del kit de marketing.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE work: playbook de ventas para usar desde el celular
+   IDEA un chat de WhatsApp: plantillas = burbujas enviadas, objeciones = burbujas recibidas
+   PICTURE el kit impreso (volante, presentación, posts) arriba, y el chat de plantillas como cuerpo
+   COLOUR noche verde #06231F de la marca, teal #0F8A7C, lima #9BE84F, burbuja WhatsApp
+   TYPE Poppins 700/800 + Inter
+   LAYOUT laptop: banda oscura con título y piezas; debajo secciones a ancho completo. Teléfono: una columna */
+:root{color-scheme:light dark;
+--bg:light-dark(#F3F6F0,#0B1411);--surface:light-dark(#fff,#13201B);--ink:light-dark(#13201A,#E6EEE8);--soft:light-dark(#3A4A41,#BCCBC1);--muted:light-dark(#5C6A61,#8FA096);--line:light-dark(#DBE4D8,#24342C);
+--teal:light-dark(#0F8A7C,#3CC4B0);--night:#06231F;--lime:#9BE84F;
+--chat:light-dark(#E7EDE3,#0F1A16);--out:light-dark(#D9FDD3,#144D37);--in:light-dark(#fff,#1E2B25);--ph:light-dark(#FFE9A8,#5A4A12);--ph-ink:light-dark(#5B4300,#FFE3A0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.top{margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 40px);background:radial-gradient(120% 120% at 90% 0%,#127c70 0%,#0A5A52 40%,var(--night) 100%);color:#fff}
+.brand{display:flex;align-items:center;gap:10px;font:700 15px Poppins,sans-serif}
+.brand i{font-style:normal;width:30px;height:30px;border-radius:8px;background:linear-gradient(140deg,#0F8A7C,var(--lime));color:var(--night);display:grid;place-items:center;font-weight:800}
+.top h1{font-size:clamp(34px,5vw,50px);font-weight:800;margin-top:22px}
+.top p.lead{margin:12px 0 0;max-width:60ch;color:rgba(255,255,255,.85);font-size:17px}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.nav a{color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
+.nav a:hover{background:rgba(255,255,255,.2)}
+.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:30px}
+.piece{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px;display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:center}
+.piece img{width:92px;border-radius:6px;display:block;box-shadow:0 10px 24px -10px rgba(0,0,0,.6)}
+.piece b{font:700 15px Poppins,sans-serif;display:block}
+.piece span{font-size:14px;color:rgba(255,255,255,.8);line-height:1.45}
+.sec-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin-bottom:20px}
+.sec-h h2{font-size:clamp(26px,3.4vw,34px);font-weight:800}
+.sec-h p{margin:0;color:var(--muted);max-width:56ch}
+.chat{background:var(--chat);border-radius:18px;padding:clamp(14px,3vw,28px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:22px 28px;align-items:start}
+.msg{display:flex;flex-direction:column;gap:6px}
+.when{font-size:13px;font-weight:600;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.when b{color:var(--teal);font-weight:700}
+.bubble{background:var(--out);border-radius:12px 4px 12px 12px;padding:12px 14px 12px;white-space:pre-line;font-size:15px;line-height:1.5;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.bubble.in{background:var(--in);border-radius:4px 12px 12px 12px;font-weight:600;align-self:flex-start;max-width:92%}
+.ph{background:var(--ph);color:var(--ph-ink);border-radius:4px;padding:0 3px;font-weight:600}
+.copy{font:600 13px Inter,sans-serif;color:var(--teal);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:5px 12px;cursor:pointer;flex:none}
+.copy:hover{border-color:var(--teal)}
+.copy:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.copy.ok{background:var(--teal);color:#fff;border-color:var(--teal)}
+.pair{display:flex;flex-direction:column;gap:8px}
+.pair .bubble:not(.in){align-self:flex-end;max-width:94%}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;counter-reset:s}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.step h3{font-size:18px;font-weight:700;display:flex;gap:10px;align-items:center}
+.step h3::before{counter-increment:s;content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
+.step p,.step li{color:var(--soft);font-size:15px}
+.step ul,.step ol{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
+.step .say{margin-top:10px;background:var(--out);border-radius:10px;padding:10px 12px;color:var(--ink);font-size:15px}
+.tl{width:100%;border-collapse:collapse;background:var(--surface);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.tl th{text-align:left;font-size:13px;color:var(--muted);font-weight:600;padding:10px 14px;border-bottom:1px solid var(--line)}
+.tl td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+.tl tr:last-child td{border-bottom:0}
+.tl td:first-child{font:700 15px Poppins,sans-serif;color:var(--teal);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl td:last-child{font-style:italic;color:var(--soft)}
+.note{margin-top:14px;color:var(--muted);font-size:14px}
+.posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.post{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;grid-template-columns:120px 1fr;gap:14px}
+.post img{width:120px;border-radius:8px;display:block}
+.post .msg{gap:8px}
+.post .bubble{font-size:14px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:18px}
+footer{color:var(--muted);font-size:14px}
+@media(max-width:600px){.tl thead{display:none}.tl tr{display:grid;padding:10px 14px;border-bottom:1px solid var(--line)}.tl td{padding:2px 0;border:0}.post{grid-template-columns:84px 1fr}.post img{width:84px}}
+</style>
+
+<header class="band top">
+  <div class="wrap">
+    <div class="brand"><i>A</i>Aragon Verdulería</div>
+    <h1>Guía comercial</h1>
+    <p class="lead">Mensajes de WhatsApp, guion de visita, respuestas a objeciones y textos para redes, listos para copiar. Lo resaltado en amarillo se completa antes de enviar.</p>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#whatsapp">Mensajes</a><a href="#visita">Visita al local</a><a href="#objeciones">Objeciones</a><a href="#video">Video</a><a href="#redes">Redes</a><a href="#perfil">Perfil de WhatsApp</a>
+    </nav>
+    <div class="kit">
+      <div class="piece"><img src="img/volante.jpg" alt="Volante A5"><div><b>Volante A5</b><span>Para dejar en el mostrador de cada verdulería que visités. El QR abre tu WhatsApp con el mensaje escrito.</span></div></div>
+      <div class="piece"><img src="img/presentacion.jpg" alt="Presentación A4"><div><b>Presentación A4</b><span>Mandala por WhatsApp o mail después del primer contacto o de la demo. Tiene los tres planes.</span></div></div>
+      <div class="piece"><img src="img/post-1.jpg" alt="Post de redes"><div><b>5 posts para redes</b><span>Instagram, Facebook y estados de WhatsApp. Publicá dos o tres por semana.</span></div></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="whatsapp">
+  <div class="wrap">
+    <div class="sec-h"><h2>Mensajes de WhatsApp</h2><p>Uno por momento de la venta, en orden. Copiá, completá lo amarillo y enviá.</p></div>
+    <div class="chat">
+      <div class="msg"><div class="when"><span><b>1.</b> Contacto recomendado por alguien</span><button class="copy">Copiar</button></div><div class="bubble">Hola <span class="ph">[Nombre]</span>, ¿cómo estás? Soy <span class="ph">[tu nombre]</span>, de Aragon Tech Solutions. <span class="ph">[Quién te recomendó]</span> me pasó tu contacto.
+
+Hicimos un sistema de gestión pensado para verdulerías: caja con venta por kilo (que sigue funcionando sin internet), stock, compras y cierre de caja, todo desde la compu, la tablet o el celular.
+
+¿Te puedo mostrar en unos minutos cómo quedaría en tu verdulería?</div></div>
+
+      <div class="msg"><div class="when"><span><b>2.</b> Contacto en frío</span><button class="copy">Copiar</button></div><div class="bubble">Hola, ¿cómo andan? Soy <span class="ph">[tu nombre]</span>, de Aragon Tech Solutions. Vi <span class="ph">[su verdulería en Instagram / el local en tal calle]</span> y les quería contar que hicimos un sistema de gestión hecho para verdulerías.
+
+Sirve para controlar la caja y el stock, y para saber cuánto se gana por kilo. Si les interesa, les muestro una demo sin costo, en el local o por videollamada. ¡Gracias!</div></div>
+
+      <div class="msg"><div class="when"><span><b>3.</b> Cuando preguntan el precio</span><button class="copy">Copiar</button></div><div class="bubble">¡Hola! Gracias por escribir 🙌 Tenemos 3 planes, todos por mes y sin permanencia:
+
+• Comercio $1.500: caja con venta por kilo, cierre de caja y stock (2 usuarios, hasta 120 productos).
+• Pro $2.500: suma compras con costo real por kilo, listas de precios, mayoristas y reportes de rentabilidad (5 usuarios, hasta 1.000 productos).
+• Full $4.000: suma tienda online con reparto, varias sucursales y balanza conectada.
+
+Los precios incluyen IVA. ¿Querés que te muestre cómo funciona con una verdulería de ejemplo? Te paso la presentación 👇</div></div>
+
+      <div class="msg"><div class="when"><span><b>4.</b> Coordinar la demo</span><button class="copy">Copiar</button></div><div class="bubble">¡Buenísimo! ¿Te queda mejor que pase por el local o lo vemos por videollamada? Son unos 20 minutos.
+
+Decime día y horario, mejor uno tranquilo sin clientes, y lo coordinamos.</div></div>
+
+      <div class="msg"><div class="when"><span><b>5.</b> El mismo día, después de la demo</span><button class="copy">Copiar</button></div><div class="bubble"><span class="ph">[Nombre]</span>, gracias por el rato de hoy. Te dejo la presentación con los planes 👇
+
+Si arrancás, nosotros damos de alta tu verdulería y los usuarios de tu equipo, y te mostramos cómo cargar los productos (se pueden importar todos juntos desde una planilla).
+
+Cualquier duda, escribime por acá.</div></div>
+
+      <div class="msg"><div class="when"><span><b>6.</b> Seguimiento a los 3 o 4 días</span><button class="copy">Copiar</button></div><div class="bubble">Hola <span class="ph">[Nombre]</span>, ¿cómo va? Te escribo por el sistema que vimos el <span class="ph">[día]</span>. ¿Pudiste pensarlo?
+
+Si te quedó alguna duda o lo querés ver de nuevo con tu encargado, lo coordinamos cuando te quede cómodo.</div></div>
+
+      <div class="msg"><div class="when"><span><b>7.</b> Cuando dice que sí: datos para el alta</span><button class="copy">Copiar</button></div><div class="bubble">¡Excelente, <span class="ph">[Nombre]</span>! Para darte de alta necesito:
+
+1. Nombre de la verdulería y dirección.
+2. El plan que elegiste.
+3. Nombre y email de cada persona que va a usar el sistema y su rol (dueño, encargado, cajero).
+4. Razón social y RUT, si vas a usar facturación electrónica.
+5. Tu lista de productos con precios, si la tenés en una planilla.
+
+Con eso te dejo todo listo y coordinamos la primera venta.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="visita" style="background:var(--surface)">
+  <div class="wrap">
+    <div class="sec-h"><h2>Visita al local</h2><p>Andá en horario tranquilo, a media tarde, nunca en hora pico. Llevá volantes y el celular con la demo abierta.</p></div>
+    <div class="steps">
+      <div class="step"><h3>Presentate en 30 segundos</h3><p class="say">"Hola, soy <span class="ph">[tu nombre]</span>, de Aragon Tech Solutions. Hicimos un sistema para verdulerías. ¿Te puedo hacer tres preguntas rápidas sobre cómo manejás la caja y el stock?"</p></div>
+      <div class="step"><h3>Preguntá antes de mostrar</h3><ol><li>¿Cómo registrás hoy las ventas?</li><li>¿Cuánto te lleva cerrar la caja? ¿Te cuadra?</li><li>¿Cómo sabés qué reponer cuando vas a comprar?</li><li>¿Sabés cuánto ganás por kilo en lo que más vendés?</li><li>¿Vendés a otros comercios o hacés envíos?</li></ol></div>
+      <div class="step"><h3>Mostrá solo lo que le duele</h3><ul><li>Cobrar un kilo de tomate con el peso de la balanza.</li><li>Cerrar la caja y ver la diferencia al instante.</li><li>El stock con alertas de mínimo.</li><li>Si vende a comercios: precios mayoristas. Si hace envíos: tienda online.</li></ul></div>
+      <div class="step"><h3>Recomendá un plan y cerrá</h3><ul><li><b>Comercio:</b> solo mostrador, sin mayoristas.</li><li><b>Pro:</b> quiere saber su margen o vende a mayoristas.</li><li><b>Full:</b> hace envíos o tiene más de un local.</li></ul><p class="say">"¿Querés que te dé de alta esta semana?" Dejá el volante y mandá el mensaje 5 ese mismo día.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="objeciones">
+  <div class="wrap">
+    <div class="sec-h"><h2>Objeciones</h2><p>Respuestas cortas y honestas. Nunca prometas algo que el sistema no hace.</p></div>
+    <div class="chat">
+      <div class="pair"><div class="bubble in">"Es caro."</div><div class="msg"><div class="when"><span></span><button class="copy">Copiar</button></div><div class="bubble">Son $50 por día en el plan Comercio. Y es sin permanencia: si no te sirve, lo das de baja cuando quieras.</div></div></div>
+      <div class="pair"><div class="bubble in">"No sé usar computadoras."</div><div class="msg"><div class="when"><span></span><button class="copy">Copiar</button></div><div class="bubble">Está pensado para la caja de una verdulería: tocás el producto, ponés el peso y cobrás. Te mostramos cómo usarlo y quedamos por WhatsApp para cualquier duda.</div></div></div>
+      <div class="pair"><div class="bubble in">"¿Y si se corta internet?"</div><div class="msg"><div class="when"><span></span><button class="copy">Copiar</button></div><div class="bubble">La caja sigue vendiendo en efectivo y guarda todo. Cuando vuelve la conexión, se sincroniza sola.</div></div></div>
+      <div class="pair"><div class="bubble in">"¿Tengo que comprar equipos?"</div><div class="msg"><div class="when"><span></span><button class="copy">Copiar</button></div><div class="bubble">No. Funciona en la compu, la tablet o el celular que ya tengas. La impresora de tickets es opcional.</div></div></div>
+      <div class="pair"><div class="bubble in">"¿Hace factura electrónica?"</div><div class="msg"><div class="when"><span></span><button class="copy">Copiar</button></div><div class="bubble">Sí, se agrega como complemento según tu régimen fiscal. Si sos monotributista puede que no la necesites; lo vemos con tu contador.</div></div></div>
+      <div class="pair"><div class="bubble in">"Ya tengo caja registradora."</div><div class="msg"><div class="when"><span></span><button class="copy">Copiar</button></div><div class="bubble">La registradora te dice cuánto vendiste. El sistema además te dice qué te queda en stock, qué reponer y cuánto ganás por kilo.</div></div></div>
+      <div class="pair"><div class="bubble in">"¿Me atan con un contrato?"</div><div class="msg"><div class="when"><span></span><button class="copy">Copiar</button></div><div class="bubble">No. Es mes a mes y sin permanencia.</div></div></div>
+      <div class="pair"><div class="bubble in">"¿Y mis datos?"</div><div class="msg"><div class="when"><span></span><button class="copy">Copiar</button></div><div class="bubble">Son tuyos. Cada empleado entra con su usuario y ve solo lo que le corresponde. Si un día te das de baja, te damos una copia.</div></div></div>
+      <div class="pair"><div class="bubble in">"Lo voy a pensar."</div><div class="msg"><div class="when"><span></span><button class="copy">Copiar</button></div><div class="bubble">Dale. ¿Qué es lo que te haría decidir? Si querés, lo vemos de nuevo el <span class="ph">[día]</span> con tu encargado.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="video" style="background:var(--surface)">
+  <div class="wrap">
+    <div class="sec-h"><h2>Video de 40 segundos</h2><p>Grabá la pantalla de la demo con el celular en vertical, para Reels y estados. Usá siempre la verdulería de ejemplo, nunca datos de un cliente.</p></div>
+    <div style="overflow-x:auto">
+      <table class="tl">
+        <thead><tr><th>Segundos</th><th>Qué se ve</th><th>Qué se dice</th></tr></thead>
+        <tbody>
+          <tr><td>0 a 3</td><td>Un cuaderno de ventas sobre el mostrador.</td><td>"¿Todavía anotás las ventas en un cuaderno?"</td></tr>
+          <tr><td>3 a 12</td><td>En la caja: tocar Tomate, poner el peso, cobrar en efectivo y ver el vuelto.</td><td>"Con Aragon Verdulería cobrás por kilo en segundos."</td></tr>
+          <tr><td>12 a 18</td><td>Apagar el wifi y seguir vendiendo.</td><td>"Si se corta internet, la caja sigue vendiendo."</td></tr>
+          <tr><td>18 a 26</td><td>El panel en el celular: ventas del día y stock con alertas.</td><td>"Desde el celular ves cuánto vendiste y qué tenés que reponer."</td></tr>
+          <tr><td>26 a 34</td><td>Cierre de caja con la diferencia marcada.</td><td>"Y al cierre sabés al instante si la caja cuadra."</td></tr>
+          <tr><td>34 a 40</td><td>Placa final: logo, "Planes desde $1.500 por mes" y 092 331 784.</td><td>"Pedí tu demo sin costo por WhatsApp."</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="redes">
+  <div class="wrap">
+    <div class="sec-h"><h2>Textos para los posts</h2><p>Cada imagen con su texto. Copiá el texto y publicalo junto con la imagen.</p></div>
+    <div class="posts">
+      <div class="post"><img src="img/post-1.jpg" alt="Post cuaderno"><div class="msg"><div class="when"><span>Post 1 · Cuaderno</span><button class="copy">Copiar</button></div><div class="bubble">¿Todavía anotás las ventas en un cuaderno? 📒
+Con Aragon Verdulería tenés la caja, el stock y las compras de tu verdulería en un solo lugar, desde la compu o el celular.
+Pedí tu demo sin costo por WhatsApp: 092 331 784.
+#verdulería #frutería #Uruguay #gestión</div></div></div>
+      <div class="post"><img src="img/post-2.jpg" alt="Post sin internet"><div class="msg"><div class="when"><span>Post 2 · Sin internet</span><button class="copy">Copiar</button></div><div class="bubble">Se cortó internet y la fila no espera. 📴
+Con Aragon Verdulería la caja sigue vendiendo: guarda las ventas y las sincroniza sola cuando vuelve la conexión.
+Escribinos al 092 331 784 y te lo mostramos.
+#verdulería #puntodeventa #Uruguay</div></div></div>
+      <div class="post"><img src="img/post-3.jpg" alt="Post ganancia por kilo"><div class="msg"><div class="when"><span>Post 3 · Ganancia por kilo</span><button class="copy">Copiar</button></div><div class="bubble">¿Sabés cuánto ganás por kilo de tomate? 🍅
+Cargás la compra y el sistema calcula el costo real por kilo con la merma. Así ponés precios con números, no a ojo.
+Plan Pro. Consultá al 092 331 784.
+#verdulería #costos #Uruguay</div></div></div>
+      <div class="post"><img src="img/post-4.jpg" alt="Post stock"><div class="msg"><div class="when"><span>Post 4 · Stock</span><button class="copy">Copiar</button></div><div class="bubble">Sabé qué reponer antes de quedarte sin mercadería. 📦
+Stock al día con alertas de mínimo y de quiebre, y las mermas registradas para perder menos plata.
+Pedí tu demo: 092 331 784.
+#verdulería #stock #Uruguay</div></div></div>
+      <div class="post"><img src="img/post-5.jpg" alt="Post planes"><div class="msg"><div class="when"><span>Post 5 · Planes</span><button class="copy">Copiar</button></div><div class="bubble">Planes desde $1.500 por mes, IVA incluido y sin permanencia. ✅
+Comercio $1.500 · Pro $2.500 · Full $4.000.
+Funciona en la compu, la tablet o el celular que ya tenés. Escribinos al 092 331 784.
+#verdulería #software #Uruguay</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="perfil" style="background:var(--surface)">
+  <div class="wrap">
+    <div class="sec-h"><h2>Perfil de WhatsApp Business</h2><p>Configuralo una vez en la app: Herramientas para la empresa.</p></div>
+    <div class="fields">
+      <div class="msg"><div class="when"><span>Descripción del perfil</span><button class="copy">Copiar</button></div><div class="bubble">Sistema de gestión para verdulerías: caja con venta por kilo (también sin internet), stock, compras y reportes. Funciona en la compu, la tablet o el celular. Planes desde $1.500 por mes, sin permanencia. Pedí tu demo sin costo.</div></div>
+      <div class="msg"><div class="when"><span>Mensaje de bienvenida</span><button class="copy">Copiar</button></div><div class="bubble">¡Hola! Gracias por escribir a Aragon Verdulería 🥬 Contame el nombre de tu verdulería y en qué zona estás, y te muestro cómo funciona el sistema.</div></div>
+      <div class="msg"><div class="when"><span>Mensaje de ausencia</span><button class="copy">Copiar</button></div><div class="bubble">¡Hola! Ahora no puedo responder, pero te escribo apenas pueda. Mientras tanto contame qué te gustaría resolver en tu verdulería: caja, stock, compras o precios.</div></div>
+      <div class="msg"><div class="when"><span>Respuesta rápida /equipos</span><button class="copy">Copiar</button></div><div class="bubble">No hace falta comprar equipos: funciona en la compu, la tablet o el celular que ya tengas, desde el navegador. La impresora de tickets es opcional.</div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap">Aragon Tech Solutions · 092 331 784 · aragontechsolutions@gmail.com</div></footer>
+
+<script>
+{
+  document.querySelectorAll('.copy').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const bubble = btn.closest('.msg').querySelector('.bubble');
+      const text = bubble.textContent.trim();
+      const done = () => { btn.textContent = 'Copiado'; btn.classList.add('ok'); setTimeout(() => { btn.textContent = 'Copiar'; btn.classList.remove('ok'); }, 1600); };
+      const fallback = () => { const r = document.createRange(); r.selectNodeContents(bubble); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Seleccionado: copiá'; };
+      try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+    });
+  });
+}
+</script>
