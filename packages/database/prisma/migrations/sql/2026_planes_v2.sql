@@ -1,7 +1,7 @@
 -- Planes v2 (diciembre 2026): nuevos precios y límites.
 -- Aplicar en Supabase (SQL editor). Idempotente: se puede correr más de una vez.
 --
---   Comercio (BASICO)  $1.500  · 2 usuarios · 1 sucursal · 50 productos
+--   Comercio (BASICO)  $1.500  · 2 usuarios · 1 sucursal · 120 productos
 --   Pro      (PRO)     $2.500  · 5 usuarios · 1 sucursal · 1.000 productos
 --   Full     (FULL)    $4.000  · ilimitado
 --   Fundador (interno) $0      · sin cambios
@@ -9,7 +9,7 @@
 -- Sin descuento para los primeros clientes (se quita la promo "Fundadores").
 
 UPDATE "Plan"
-SET "precioMensual" = 1500, "maxUsuarios" = 2, "maxSucursales" = 1, "maxProductos" = 50, "updatedAt" = now()
+SET "precioMensual" = 1500, "maxUsuarios" = 2, "maxSucursales" = 1, "maxProductos" = 120, "updatedAt" = now()
 WHERE "code" = 'BASICO';
 
 UPDATE "Plan"

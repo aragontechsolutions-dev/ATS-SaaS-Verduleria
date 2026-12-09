@@ -46,7 +46,7 @@ const PLANES: Array<{
     modules: [ModuleKey.POS, ModuleKey.INVENTORY],
     maxUsuarios: 2,
     maxSucursales: 1,
-    maxProductos: 50,
+    maxProductos: 120,
     maxDispositivosPos: 1,
   },
   {
