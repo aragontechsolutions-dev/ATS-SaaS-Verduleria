@@ -333,6 +333,8 @@ section { padding: 60px 0; }
 .sh-sumrow { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; padding: 5px 0; }
 .sh-sumrow em { color: var(--sh-muted); font-style: normal; font-size: 12px; }
 .sh-note { font-size: 12.5px; color: var(--sh-muted); background: var(--sh-bg); border-radius: 10px; padding: 9px 11px; margin: 10px 0; line-height: 1.4; }
+.sh-legal { font-size: 12px; color: var(--sh-muted); margin: 10px 0; line-height: 1.45; }
+.sh-legal a { color: var(--sh-accent); font-weight: 600; }
 .sh-seg { display: flex; gap: 8px; }
 .sh-seg button { flex: 1; border: 1px solid var(--sh-line); background: #fff; border-radius: 12px; padding: 11px; font-weight: 600; cursor: pointer; font-family: inherit; font-size: 14px; }
 .sh-seg button.is-on { border-color: var(--sh-accent); background: rgba(15,138,124,.08); color: var(--sh-accent); }
@@ -470,13 +472,32 @@ section { padding: 60px 0; }
 .pay__state.is-on { color: #0A5A52; background: #d9f0e8; }
 .pay__state.is-soon { color: var(--muted); background: var(--surface-2); }
 
-/* Testimonios */
-.tsti { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 16px; }
-.tsti__q { font-size: 15px; color: var(--ink-soft); margin: 0; line-height: 1.55; }
-.tsti__by { display: flex; align-items: center; gap: 12px; }
-.tsti__av { width: 40px; height: 40px; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; font-size: 20px; }
-.tsti__by b { font-size: 14px; }
-.tsti__by small { display: block; color: var(--muted); font-size: 12.5px; }
+/* Páginas legales (Términos / Privacidad) */
+.legal__home { text-decoration: none; color: inherit; }
+@media (max-width: 440px) { .legal__home .brand__name small { display: none; } }
+.legal { padding-block: 44px 64px; }
+.legal h1 { font-size: clamp(28px, 6vw, 40px); font-weight: 700; margin: 0; text-wrap: balance; }
+.legal__fecha { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); margin: 10px 0 0; }
+.legal__intro { font-size: 17px; color: var(--ink-soft); margin: 18px 0 0; max-width: 65ch; }
+.legal__toc { margin: 30px 0 8px; padding: 18px 22px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+.legal__toc h2 { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.legal__toc ol { margin: 0; padding-left: 22px; columns: 2 240px; column-gap: 28px; font-size: 14.5px; }
+.legal__toc li { break-inside: avoid; padding: 3px 0; }
+.legal__toc a, .legal a { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.legal__toc a { text-decoration: none; }
+.legal__toc a:hover { text-decoration: underline; }
+.legal__secciones { margin: 0; padding-left: 0; list-style: none; counter-reset: sec; }
+.legal__sec { counter-increment: sec; padding-top: 30px; scroll-margin-top: 76px; }
+.legal__sec h2 { font-size: 20px; font-weight: 700; margin: 0 0 10px; display: flex; gap: 10px; align-items: baseline; }
+.legal__sec h2::before { content: counter(sec) "."; font-family: var(--font-mono); font-size: 14px; font-weight: 500; color: var(--teal); }
+.legal__sec p, .legal__sec li { color: var(--ink-soft); font-size: 15.5px; max-width: 70ch; }
+.legal__sec p { margin: 0 0 10px; }
+.legal__sec ul { margin: 0 0 12px; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.legal__otro { margin: 40px 0 0; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); }
+.legal ~ .ar-foot { padding-bottom: 34px; }
+.legal__foot { margin-top: 0; padding-top: 0; border-top: none; }
+.legal__foot a { color: var(--muted); }
+.legal__foot a:hover { color: var(--teal); }
 
 /* Precios extra */
 .plans-msg { text-align: center; color: var(--muted); }

@@ -120,13 +120,6 @@ export const SEGURIDAD: Array<{ icon: string; titulo: string; desc: string }> = 
   { icon: '📴', titulo: 'Sigue sin internet', desc: 'El punto de venta trabaja offline y sincroniza cuando vuelve la conexión.' },
 ];
 
-/** Testimonios: placeholders de piloto, claramente identificados (no son reales). */
-export const TESTIMONIOS: Array<{ quote: string; rubro: string }> = [
-  { quote: 'Dejé el cuaderno. Ahora sé lo que vendo y lo que gano cada día sin sentarme a hacer cuentas.', rubro: 'Verdulería de barrio' },
-  { quote: 'Cargar la compra del Modelo y que me diga el costo por kilo con la merma me cambió la forma de poner precios.', rubro: 'Frutería' },
-  { quote: 'El cajero vende aunque se caiga internet, y al cierre la caja cuadra sola.', rubro: 'Autoservicio de frutas y verduras' },
-];
-
 /** Preguntas frecuentes. */
 export const FAQ: Array<{ q: string; a: string }> = [
   { q: '¿Necesito instalar algo?', a: 'No. El sistema funciona desde el navegador. El punto de venta además puede instalarse como app y trabaja sin internet.' },

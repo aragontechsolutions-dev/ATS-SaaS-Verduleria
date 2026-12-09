@@ -3,8 +3,9 @@ import { CONSOLE_URL, secretLogin } from '../lib/secretLogin';
 import { getPlanes, type PublicPlan } from '../lib/api';
 import {
   BENEFICIOS, FAQ, HAY_WHATSAPP, MODULOS, NAV, PAGOS, PASOS, PROBLEMAS,
-  SEGURIDAD, TESTIMONIOS, TRUST, WA_MSG_DEMO, WA_MSG_PLAN, waLink,
+  SEGURIDAD, TRUST, WA_MSG_DEMO, WA_MSG_PLAN, waLink,
 } from '../lib/landing';
+import { NOTA_IVA, PRIVACIDAD, TERMINOS } from '../lib/legal';
 import {
   AnalyticsMock, DashboardMock, PosMock, ProductsMock, StockMock,
 } from './landing/mockups';
@@ -313,32 +314,13 @@ export function AragonLanding() {
         </div>
       </section>
 
-      {/* TESTIMONIOS */}
-      <section id="testimonios" style={{ background: 'var(--surface-2)' }}>
-        <div className="wrap">
-          <div className="sec-head reveal">
-            <p className="sec-eyebrow">Testimonios</p>
-            <h2>Lo que buscan los comercios como el tuyo.</h2>
-            <p>Estamos sumando nuestros primeros clientes. Estos son ejemplos de clientes piloto.</p>
-          </div>
-          <div className="grid grid--3 reveal">
-            {TESTIMONIOS.map((t, i) => (
-              <div className="tsti" key={i}>
-                <p className="tsti__q">“{t.quote}”</p>
-                <div className="tsti__by"><span className="tsti__av">🧑‍🌾</span><div><b>Cliente piloto</b><small>{t.rubro}</small></div></div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* PRECIOS */}
       <section id="planes">
         <div className="wrap">
           <div className="sec-head reveal">
             <p className="sec-eyebrow">Planes</p>
             <h2>Elegí el plan de tu verdulería.</h2>
-            <p>Precios en pesos uruguayos, por mes. Sin permanencia.</p>
+            <p>Precios en pesos uruguayos, por mes, {NOTA_IVA}. Sin permanencia.</p>
           </div>
           {planes === null ? (
             <p className="plans-msg">Cargando planes…</p>
@@ -439,6 +421,11 @@ export function AragonLanding() {
             {HAY_WHATSAPP
               ? <a href={waLink(WA_MSG_DEMO)} target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
               : <a href="#contacto">Contacto</a>}
+          </div>
+          <div className="foot__col">
+            <h4>Legal</h4>
+            <a href={TERMINOS.ruta}>Términos y Condiciones</a>
+            <a href={PRIVACIDAD.ruta}>Política de Privacidad</a>
           </div>
         </div>
         <div className="wrap foot__legal">

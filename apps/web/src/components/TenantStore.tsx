@@ -26,6 +26,7 @@ import {
   type TipoEntrega,
 } from '../lib/api';
 import { esPeso, formatMoney, unidadCorta } from '../lib/format';
+import { PRIVACIDAD } from '../lib/legal';
 import { CheckoutMap } from './CheckoutMap';
 
 export interface Session {
@@ -514,6 +515,11 @@ function CheckoutView({
       {faltaMinimo && <p className="sh-err">Te faltan {formatMoney(minimo - subtotal)} para llegar al mínimo de {zona!.nombre}.</p>}
       {err && <p className="sh-err">{err}</p>}
 
+      <p className="sh-legal">
+        Al confirmar, {cat.nombre} usa tus datos para preparar y entregar tu pedido.{' '}
+        <a href={PRIVACIDAD.ruta} target="_blank" rel="noopener noreferrer">Política de Privacidad</a>
+      </p>
+
       <button className="sh-btn sh-btn--primary sh-btn--full" type="submit" disabled={busy || faltaMinimo}>
         {busy ? 'Enviando…' : `Confirmar pedido · ${formatMoney(total)}`}
       </button>
@@ -731,6 +737,12 @@ function AuthModal({ slug, onClose, onAuthed }: { slug: string; onClose: () => v
           <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={6} />
         </label>
         {err && <p className="sh-err">{err}</p>}
+        {modo === 'registro' && (
+          <p className="sh-legal">
+            Al crear tu cuenta, la verdulería usa tus datos para gestionar tus pedidos y tus puntos.{' '}
+            <a href={PRIVACIDAD.ruta} target="_blank" rel="noopener noreferrer">Política de Privacidad</a>
+          </p>
+        )}
         <button className="sh-btn sh-btn--primary sh-btn--full" type="submit" disabled={busy}>
           {busy ? 'Un momento…' : modo === 'login' ? 'Ingresar' : 'Crear cuenta'}
         </button>
