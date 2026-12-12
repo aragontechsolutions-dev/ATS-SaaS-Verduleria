@@ -90,6 +90,11 @@ No lo hagas durante el mantenimiento programado de Supabase.
 
 ## D. Después
 
+- **Borrar los comercios que no se conservan**, en la base **nueva** y solo después de
+  verificar: `scripts/migracion/borrar-comercios.sql` (SQL editor). Trae la lista
+  `mamuchi`, `demo-maldonado`; se queda con `demo`, `fede` (piloto, con todos sus usuarios)
+  y el usuario dueño. Aborta sin borrar nada si un nombre no existe, si es la demo o si
+  tiene plan Fundador.
 - **No borres el proyecto viejo todavía.** Pausalo (Settings → General → *Pause project*) y
   dejalo así dos semanas. Si algo falla, se reanuda y se vuelven a poner las variables viejas.
 - La copia cifrada queda como artifact de la corrida 30 días. Para abrirla:
