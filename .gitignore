@@ -39,3 +39,4 @@ coverage/
 tmp/
 *.pdf
 !docs/**/*.pdf
+!marketing/**/*.pdf

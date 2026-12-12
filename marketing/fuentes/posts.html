@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Posts Aragon Verdulería</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  body { background: #ccc; display: flex; flex-direction: column; gap: 20px; padding: 0; }
+  .post { width: 540px; height: 540px; position: relative; overflow: hidden; display: flex; flex-direction: column; background: var(--bg); }
+  .post .in { padding: 34px 36px 0; display: flex; flex-direction: column; gap: 14px; position: relative; z-index: 2; }
+  .post .mark { font-size: 12px; }
+  .post h2 { font-size: 37px; font-weight: 800; line-height: 1.05; }
+  .post h2 em { font-style: normal; color: var(--teal); }
+  .post .sub { font-size: 15.5px; line-height: 1.45; color: var(--ink-soft); max-width: 430px; }
+  .post .eyebrow { display: inline-flex; align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: .02em; padding: 6px 12px; border-radius: 99px; background: #fff; border: 1px solid var(--line); color: var(--teal-deep); }
+  .post .vis { flex: 1; min-height: 0; position: relative; margin-top: 18px; }
+  .post .vis img { position: absolute; left: 36px; right: 36px; width: calc(100% - 72px); top: 0; border-radius: 14px; box-shadow: 0 20px 44px -18px rgba(16,40,30,.45); }
+  .post .foot { height: 46px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 36px; background: var(--night); color: #fff; font-family: var(--head); font-weight: 600; font-size: 14px; position: relative; z-index: 3; }
+  .post .foot span:last-child { color: var(--lime); }
+
+  .post--dark { background: radial-gradient(120% 100% at 90% 0%, #127c70 0%, var(--teal-deep) 40%, var(--night) 100%); color: #fff; }
+  .post--dark h2 em { color: var(--lime); }
+  .post--dark .sub { color: rgba(255,255,255,.86); }
+  .post--dark .vis img { left: 150px; width: 420px; top: 6px; box-shadow: 0 24px 50px -16px rgba(0,0,0,.6); }
+  .post--dark .foot { background: var(--lime); color: var(--night); }
+  .post--dark .foot span:last-child { color: var(--night); }
+
+  .post--white { background: #fff; }
+
+  .post--lime { background: var(--lime); color: var(--night); }
+  .post--lime h2 { font-size: 40px; }
+  .post--lime h2 em { color: var(--night); background: #fff; padding: 0 8px; border-radius: 8px; }
+  .plans { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+  .plans div { display: flex; justify-content: space-between; align-items: baseline; background: rgba(255,255,255,.55); border-radius: 12px; padding: 12px 16px; font-family: var(--head); }
+  .plans b { font-weight: 700; font-size: 19px; }
+  .plans span { font-weight: 800; font-size: 24px; }
+  .plans small { font-family: var(--body); font-weight: 600; font-size: 12px; opacity: .7; margin-left: 6px; }
+  .plans .hot { background: #fff; outline: 2px solid var(--night); }
+  .terms { font-size: 13px; font-weight: 600; margin-top: 2px; }
+  .post--lime .foot { margin-top: auto; height: 64px; font-size: 18px; }
+</style></head>
+<body>
+
+<!-- 1 · Gancho -->
+<div class="post post--dark" data-id="cuaderno">
+  <div class="in">
+    <div class="mark"><div class="mark__a">A</div><div class="mark__n">Aragon Verdulería<small>Software para verdulerías</small></div></div>
+    <h2>¿Todavía anotás las ventas en un <em>cuaderno?</em></h2>
+    <p class="sub">Pasate a un sistema hecho para verdulerías: caja, stock y compras en un solo lugar.</p>
+  </div>
+  <div class="vis"><img src="assets/mk-dash.png" alt=""></div>
+  <div class="foot"><span>Pedí tu demo sin costo</span><span>💬 092 331 784</span></div>
+</div>
+
+<!-- 2 · Sin internet -->
+<div class="post" data-id="sin-internet">
+  <div class="in">
+    <span class="eyebrow">📴 Sin internet, sin problema</span>
+    <h2>Se cortó internet. <em>La caja sigue vendiendo.</em></h2>
+    <p class="sub">Las ventas quedan guardadas en el equipo y se sincronizan solas cuando vuelve la conexión.</p>
+  </div>
+  <div class="vis"><img src="assets/mk-pos.png" alt=""></div>
+  <div class="foot"><span>Aragon Verdulería</span><span>💬 092 331 784</span></div>
+</div>
+
+<!-- 3 · Ganancia por kilo -->
+<div class="post post--white" data-id="ganancia">
+  <div class="in">
+    <span class="eyebrow">🚚 Compras y costos</span>
+    <h2>¿Cuánto ganás por kilo de <em>tomate?</em></h2>
+    <p class="sub">Cargá la compra y el sistema calcula el costo real por kilo con la merma. Poné precios con números, no a ojo.</p>
+  </div>
+  <div class="vis"><img src="assets/mk-tbl.png" alt=""></div>
+  <div class="foot"><span>Aragon Verdulería</span><span>💬 092 331 784</span></div>
+</div>
+
+<!-- 4 · Stock -->
+<div class="post" data-id="stock">
+  <div class="in">
+    <span class="eyebrow">📦 Stock al día</span>
+    <h2>Sabé qué reponer <em>antes</em> de quedarte sin mercadería.</h2>
+    <p class="sub">Alertas de mínimo y de quiebre, producto por producto. Y las mermas registradas para perder menos plata.</p>
+  </div>
+  <div class="vis"><img src="assets/mk-stock.png" alt=""></div>
+  <div class="foot"><span>Aragon Verdulería</span><span>💬 092 331 784</span></div>
+</div>
+
+<!-- 5 · Planes -->
+<div class="post post--lime" data-id="planes">
+  <div class="in">
+    <div class="mark"><div class="mark__a" style="background:var(--night);color:var(--lime)">A</div><div class="mark__n">Aragon Verdulería<small>Software para verdulerías</small></div></div>
+    <h2>Planes desde <em>$1.500</em> por mes</h2>
+    <div class="plans tabnum">
+      <div><b>Comercio</b><span>$1.500<small>/mes</small></span></div>
+      <div class="hot"><b>Pro</b><span>$2.500<small>/mes</small></span></div>
+      <div><b>Full</b><span>$4.000<small>/mes</small></span></div>
+    </div>
+    <p class="terms">Sin permanencia · IVA incluido · Funciona en la compu, la tablet o el celular</p>
+  </div>
+  <div class="foot"><span>Pedí tu demo sin costo</span><span>💬 092 331 784</span></div>
+</div>
+
+</body></html>

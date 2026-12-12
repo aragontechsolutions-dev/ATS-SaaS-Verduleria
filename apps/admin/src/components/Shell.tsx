@@ -68,9 +68,16 @@ const PAGES: Record<Tab, JSX.Element> = {
 };
 
 /** Pestañas que dependen de un módulo del plan (se ocultan si el tenant no lo tiene). */
+// Pestañas que dependen de un módulo del plan: sin él, la API responde 403.
 const TAB_MODULO: Partial<Record<Tab, string>> = {
+  compras: 'PURCHASES',
+  stock: 'INVENTORY',
+  mermas: 'INVENTORY',
+  mayoristas: 'WHOLESALE',
   preciosMay: 'PRICING',
   remitos: 'WHOLESALE',
+  tienda: 'DELIVERY',
+  pedidos: 'DELIVERY',
 };
 
 export function Shell({ email, onLogout }: { email: string; onLogout: () => void }) {

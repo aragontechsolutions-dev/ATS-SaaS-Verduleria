@@ -88,7 +88,7 @@ export class PlatformController {
     return this.demo.desmarcar(id);
   }
 
-  /** Descuento/cupón de la suscripción (ej. promo Fundadores 50%). */
+  /** Descuento/cupón de la suscripción (acuerdos comerciales puntuales). */
   @Patch('tenants/:id/descuento')
   setDescuento(@Param('id') id: string, @Body() dto: SetDescuentoDto) {
     return this.platform.setDescuento(id, dto);

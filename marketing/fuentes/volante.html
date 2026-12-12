@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Volante Aragon Verdulería</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  @page { size: 148mm 210mm; margin: 0; }
+  .page { width: 148mm; height: 210mm; overflow: hidden; display: flex; flex-direction: column; background: #fff; }
+
+  .top { background: radial-gradient(120% 90% at 85% 0%, #127c70 0%, var(--teal-deep) 45%, var(--night) 100%); color: #fff; padding: 9mm 9mm 0; position: relative; }
+  .top .mark { font-size: 12px; }
+  .top .mark__n small { opacity: .75; }
+  .top h1 { font-size: 27px; font-weight: 800; margin-top: 5mm; }
+  .top h1 em { font-style: normal; color: var(--lime); }
+  .top .sub { margin-top: 3mm; font-size: 11.5px; line-height: 1.5; color: rgba(255,255,255,.86); max-width: 104mm; }
+  .top .vis { margin: 4.5mm auto -11mm; width: 88mm; position: relative; z-index: 2; }
+  .top .vis img { border-radius: 10px; box-shadow: 0 20px 40px -18px rgba(0,0,0,.55); }
+
+  .mid { padding: 14.5mm 9mm 4.5mm; flex: 1; display: flex; flex-direction: column; gap: 4mm; }
+  .lead { font-family: var(--head); font-weight: 700; font-size: 13px; color: var(--teal-deep); }
+  .bens { display: grid; grid-template-columns: 1fr 1fr; gap: 2.8mm 5mm; }
+  .ben { display: flex; gap: 2.4mm; align-items: flex-start; font-size: 10.4px; line-height: 1.38; color: var(--ink-soft); }
+  .ben b { color: var(--ink); font-weight: 600; }
+  .ben i { font-style: normal; font-size: 15px; line-height: 1; flex: none; width: 6.5mm; height: 6.5mm; border-radius: 2mm; background: var(--leaf); display: grid; place-items: center; }
+
+  .price { display: flex; align-items: baseline; gap: 3mm; flex-wrap: wrap; padding: 3.2mm 4mm; border-radius: 3mm; background: var(--leaf); border: 1px solid var(--line); }
+  .price strong { font-family: var(--head); font-weight: 800; font-size: 19px; color: var(--ink); }
+  .price span { font-size: 10px; color: var(--muted); }
+
+  .cta { background: var(--lime); color: var(--night); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 5mm; padding: 4.5mm 9mm; }
+  .cta h2 { font-size: 17px; font-weight: 800; line-height: 1.15; }
+  .cta p { margin-top: 1.6mm; font-size: 10.5px; font-weight: 500; line-height: 1.4; }
+  .cta .tel { font-family: var(--head); font-weight: 700; font-size: 14px; margin-top: 2mm; }
+  .qr { background: #fff; padding: 2.2mm; border-radius: 2.4mm; width: 28mm; height: 28mm; }
+  .qr img { width: 100%; height: 100%; display: block; }
+  .foot { display: flex; justify-content: space-between; padding: 2.6mm 9mm; font-size: 8.6px; color: rgba(255,255,255,.8); background: var(--night); }
+</style></head>
+<body>
+<div class="page">
+  <section class="top">
+    <div class="mark"><div class="mark__a">A</div><div class="mark__n">Aragon Verdulería<small>Software para verdulerías · Uruguay</small></div></div>
+    <h1>Tu verdulería,<br><em>bajo control.</em></h1>
+    <p class="sub">Ventas, caja, stock y compras en un solo lugar. Hecho para cómo trabaja una verdulería de verdad.</p>
+    <div class="vis"><img class="shot" src="assets/mk-pos.png" alt="Pantalla de la caja con venta por kilo"></div>
+  </section>
+
+  <section class="mid">
+    <p class="lead">Dejá el cuaderno y las cuentas a mano:</p>
+    <div class="bens">
+      <div class="ben"><i>⚖️</i><span><b>Vendé por kilo o por unidad</b>, con balanza y PLU.</span></div>
+      <div class="ben"><i>📴</i><span><b>Seguí vendiendo sin internet</b>: la caja sincroniza sola después.</span></div>
+      <div class="ben"><i>📦</i><span><b>Stock al día</b>, con alertas de mínimo y control de mermas.</span></div>
+      <div class="ben"><i>🚚</i><span><b>Cargá la compra</b> y conocé el costo real por kilo.</span></div>
+      <div class="ben"><i>💰</i><span><b>Caja por turno</b>: apertura, arqueo y cierre sin sorpresas.</span></div>
+      <div class="ben"><i>📱</i><span><b>Mirá tu negocio</b> desde el celular, estés donde estés.</span></div>
+    </div>
+    <div class="price"><strong class="tabnum">Desde $1.500 por mes</strong><span>Sin permanencia · Funciones según plan</span></div>
+  </section>
+
+  <section class="cta">
+    <div>
+      <h2>Pedí una demo sin costo</h2>
+      <p>Escaneá el código y escribinos por WhatsApp. Te mostramos el sistema con una verdulería de ejemplo.</p>
+      <p class="tel tabnum">💬 092 331 784</p>
+    </div>
+    <div class="qr"><img src="assets/qr-wa.svg" alt="QR a WhatsApp"></div>
+  </section>
+  <div class="foot"><span>Aragon Tech Solutions</span><span>aragontechsolutions@gmail.com</span></div>
+</div>
+</body></html>

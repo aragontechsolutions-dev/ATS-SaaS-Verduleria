@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { getCategorias, getMe, getProducts, setVisibleOnline, updateProduct } from '../lib/api';
+import { getCategorias, getEntitlements, getMe, getProducts, setVisibleOnline, updateProduct } from '../lib/api';
 import type { Categoria, Product } from '../lib/api';
 import { ProductModal } from './ProductModal';
 import { BulkPriceModal } from './BulkPriceModal';
@@ -21,6 +21,11 @@ export function ProductsPage() {
   const [editing, setEditing] = useState<Product | null>(null);
   const [creating, setCreating] = useState(false);
   const [bulk, setBulk] = useState(false);
+  // "Precios en masa" requiere Listas de precios (PRICING); sin el módulo, la API da 403.
+  const [tienePricing, setTienePricing] = useState(false);
+  useEffect(() => {
+    getEntitlements().then((e) => setTienePricing(e.modules.some((m) => m.key === 'PRICING'))).catch(() => setTienePricing(false));
+  }, []);
   const [importar, setImportar] = useState(false);
   const [sel, setSel] = useState<Set<string>>(new Set());
   const [aplicando, setAplicando] = useState(false);
@@ -115,7 +120,7 @@ export function ProductsPage() {
                 <option value={100}>100 por pág.</option>
               </select>
               <button className="btn btn--ghost" onClick={() => setImportar(true)}>Importar CSV</button>
-              <button className="btn btn--ghost" onClick={() => setBulk(true)}>Precios en masa</button>
+              {tienePricing && <button className="btn btn--ghost" onClick={() => setBulk(true)}>Precios en masa</button>}
               <button className="btn btn--primary" onClick={() => setCreating(true)}>+ Nuevo producto</button>
             </div>
           </div>

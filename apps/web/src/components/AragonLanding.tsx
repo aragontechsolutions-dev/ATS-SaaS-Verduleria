@@ -350,7 +350,6 @@ export function AragonLanding() {
           )}
           <div className="plans-notas reveal">
             <span>🧾 <b>Facturación electrónica (CFE)</b>: se agrega como add-on según tu facturación (el Monotributo está exento).</span>
-            <span>🎉 <b>Fundadores de Maldonado</b>: 50% de descuento durante el primer año para los primeros clientes.</span>
           </div>
         </div>
       </section>

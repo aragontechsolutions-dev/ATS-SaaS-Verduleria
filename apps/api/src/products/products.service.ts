@@ -2,6 +2,7 @@ import { BadRequestException, Injectable, NotFoundException } from '@nestjs/comm
 import { IvaIndicador, Prisma, TipoListaPrecio } from '@ats/database';
 import { PrismaService } from '../prisma/prisma.service';
 import { IvaService } from '../iva/iva.service';
+import { EntitlementsService, limiteAlcanzado } from '../entitlements/entitlements.service';
 import { getTenantContext } from '../tenant/tenant-context';
 
 /** Solo estos roles pueden fijar el IVA a mano (override del motor). */
@@ -24,7 +25,13 @@ export class ProductsService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly iva: IvaService,
+    private readonly entitlements: EntitlementsService,
   ) {}
+
+  /** Productos activos: los que cuentan para el límite del plan. */
+  private contarActivos(tenantId: string): Promise<number> {
+    return this.prisma.product.count({ where: { tenantId, activo: true } });
+  }
 
   /** Lista de precios de mostrador del tenant (la crea si no existe). */
   private async mostradorListId(tenantId: string): Promise<string> {
@@ -82,6 +89,7 @@ export class ProductsService {
   }
 
   async create(tenantId: string, dto: CreateProductDto) {
+    await this.entitlements.assertWithinLimit(tenantId, 'maxProductos', await this.contarActivos(tenantId));
     const listId = await this.mostradorListId(tenantId);
     if (dto.categoriaId) await this.assertCategoria(tenantId, dto.categoriaId);
 
@@ -148,6 +156,11 @@ export class ProductsService {
       prodByName.set(normalizarNombre(p.nombre), p.id);
     }
 
+    // Límite del plan: los productos nuevos se crean hasta el tope; el resto se
+    // informa por fila (las actualizaciones de existentes no cuentan).
+    const maxProductos = await this.entitlements.getLimit(tenantId, 'maxProductos');
+    let activos = maxProductos === null ? 0 : await this.contarActivos(tenantId);
+
     let creados = 0;
     let actualizados = 0;
     const errores: Array<{ fila: number; motivo: string }> = [];
@@ -196,6 +209,10 @@ export class ProductsService {
           });
           actualizados++;
         } else {
+          if (maxProductos !== null && activos >= maxProductos) {
+            errores.push({ fila, motivo: limiteAlcanzado('maxProductos', maxProductos) });
+            continue;
+          }
           const c = await this.iva.clasificar(f.nombre);
           const p = await this.prisma.product.create({
             data: {
@@ -218,6 +235,7 @@ export class ProductsService {
           prodByName.set(normalizarNombre(f.nombre), p.id);
           if (f.plu != null) prodByPlu.set(f.plu, p.id);
           creados++;
+          activos++;
         }
       } catch (e) {
         const msg = e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2002'
@@ -243,6 +261,9 @@ export class ProductsService {
     const product = await this.prisma.product.findFirst({ where: { id, tenantId } });
     if (!product) throw new NotFoundException('Producto no encontrado');
     if (dto.categoriaId) await this.assertCategoria(tenantId, dto.categoriaId);
+    if (dto.activo === true && !product.activo) {
+      await this.entitlements.assertWithinLimit(tenantId, 'maxProductos', await this.contarActivos(tenantId));
+    }
 
     // Resuelve el IVA: override del contador, reclasificación del motor, o sin cambios.
     const iva = await this.resolverIvaUpdate(product, dto);

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Presentación Aragon Verdulería</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  @page { size: A4; margin: 0; }
+  .page { width: 210mm; height: 297mm; overflow: hidden; display: flex; flex-direction: column; background: #fff; font-size: 10.2px; }
+  .pad { padding-inline: 12mm; }
+
+  .hero { background: radial-gradient(110% 100% at 90% 0%, #127c70 0%, var(--teal-deep) 45%, var(--night) 100%); color: #fff; padding-block: 10mm 9mm; display: grid; grid-template-columns: 1fr 74mm; gap: 8mm; align-items: center; }
+  .hero .mark { font-size: 12px; }
+  .hero h1 { font-size: 27px; font-weight: 800; margin-top: 7mm; }
+  .hero h1 em { font-style: normal; color: var(--lime); }
+  .hero p { margin-top: 3.5mm; font-size: 11.5px; line-height: 1.55; color: rgba(255,255,255,.85); }
+  .hero .chips { display: flex; flex-wrap: wrap; gap: 2mm; margin-top: 5mm; }
+  .hero .chips span { font-size: 9.4px; font-weight: 600; padding: 1.2mm 2.8mm; border-radius: 99px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18); }
+  .hero img { width: 100%; height: auto; display: block; border-radius: 10px; box-shadow: 0 18px 36px -16px rgba(0,0,0,.6); }
+
+  h2.sec { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 3mm; }
+  .eyebrow { font-family: var(--body); font-size: 8.4px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--teal); margin-bottom: 1.4mm; }
+
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; padding-block: 7mm 0; }
+  .vs ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2.2mm; }
+  .vs li { display: flex; gap: 2.4mm; align-items: flex-start; line-height: 1.42; color: var(--ink-soft); }
+  .vs li::before { flex: none; width: 4.6mm; height: 4.6mm; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 9px; margin-top: .2mm; }
+  .vs .bad li::before { content: "✕"; background: #FBE5E2; color: #B4231F; }
+  .vs .good li::before { content: "✓"; background: #E3F5D3; color: var(--lime-ink); }
+  .vs .good { background: var(--leaf); border-radius: 3mm; padding: 4mm 4.5mm; margin: -4mm -4.5mm 0; }
+
+  .feats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; padding-block: 7mm 0; }
+  .feat { border: 1px solid var(--line); border-radius: 2.6mm; padding: 3mm; display: flex; flex-direction: column; gap: 1.2mm; }
+  .feat i { font-style: normal; font-size: 15px; }
+  .feat b { font-family: var(--head); font-weight: 600; font-size: 10.4px; color: var(--ink); }
+  .feat span { color: var(--muted); line-height: 1.4; font-size: 9.3px; }
+
+  .plans { padding-block: 7mm 0; }
+  .plans__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5mm; }
+  .plan { border: 1px solid var(--line); border-radius: 3mm; padding: 4mm; display: flex; flex-direction: column; gap: 2mm; position: relative; }
+  .plan--hot { border: 1.6px solid var(--teal); background: #F4FAF8; }
+  .plan__flag { position: absolute; top: -2.6mm; left: 4mm; background: var(--teal); color: #fff; font-size: 8px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: .9mm 2.4mm; border-radius: 99px; }
+  .plan__n { font-family: var(--head); font-weight: 700; font-size: 13px; }
+  .plan__for { color: var(--muted); font-size: 9.2px; margin-top: -1.2mm; }
+  .plan__p { font-family: var(--head); font-weight: 800; font-size: 20px; color: var(--ink); }
+  .plan__p small { font-family: var(--body); font-weight: 500; font-size: 9.4px; color: var(--muted); }
+  .plan ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1.3mm; }
+  .plan li { display: flex; gap: 1.8mm; line-height: 1.35; color: var(--ink-soft); font-size: 9.4px; }
+  .plan li::before { content: "✓"; color: var(--teal); font-weight: 800; flex: none; }
+  .plan .lim { margin-top: auto; padding-top: 2mm; border-top: 1px dashed var(--line); font-size: 9px; color: var(--muted); font-weight: 600; }
+  .plans__note { margin-top: 2.6mm; font-size: 8.8px; color: var(--muted); line-height: 1.45; }
+
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; padding-block: 7mm 0; }
+  .step { display: flex; flex-direction: column; gap: 1.2mm; }
+  .step b { font-family: var(--head); font-weight: 600; font-size: 10.4px; }
+  .step span { color: var(--muted); line-height: 1.4; font-size: 9.3px; }
+  .step em { font-style: normal; font-family: var(--head); font-weight: 800; font-size: 11px; color: var(--teal); width: 6.4mm; height: 6.4mm; border-radius: 50%; border: 1.5px solid var(--teal); display: grid; place-items: center; }
+
+  .cta { margin-top: auto; background: var(--lime); color: var(--night); display: grid; grid-template-columns: 1fr auto; gap: 6mm; align-items: center; padding-block: 6mm; }
+  .cta h2 { font-size: 19px; font-weight: 800; }
+  .cta p { margin-top: 1.6mm; font-size: 10.6px; line-height: 1.45; font-weight: 500; }
+  .cta .contact { display: flex; gap: 6mm; margin-top: 3mm; font-family: var(--head); font-weight: 700; font-size: 12px; }
+  .qr { background: #fff; padding: 2.2mm; border-radius: 2.4mm; width: 30mm; height: 30mm; }
+  .qr img { width: 100%; height: 100%; display: block; }
+  .foot { background: var(--night); color: rgba(255,255,255,.78); font-size: 8.6px; display: flex; justify-content: space-between; padding-block: 2.6mm; }
+</style></head>
+<body>
+<div class="page">
+  <section class="hero pad">
+    <div>
+      <div class="mark"><div class="mark__a">A</div><div class="mark__n">Aragon Verdulería<small>Software para verdulerías · Uruguay</small></div></div>
+      <h1>El sistema de gestión hecho para <em>verdulerías.</em></h1>
+      <p>Vendé, controlá la caja, el stock y las compras desde un solo lugar. Funciona en la computadora, la tablet o el celular que ya tenés.</p>
+      <div class="chips"><span>⚖️ Venta por kilo</span><span>📴 Sigue sin internet</span><span>📱 Desde el celular</span><span>🔓 Sin permanencia</span></div>
+    </div>
+    <img src="assets/mk-dash.png" alt="Panel del negocio con ventas del día, caja y lo más vendido">
+  </section>
+
+  <section class="vs pad">
+    <div class="bad">
+      <p class="eyebrow">Sin sistema</p>
+      <h2 class="sec">¿Te pasa esto?</h2>
+      <ul>
+        <li>No sabés con exactitud cuánto stock te queda.</li>
+        <li>Perdés tiempo haciendo cuentas a mano.</li>
+        <li>Los precios cambian y cuesta actualizarlos.</li>
+        <li>Al cierre, la caja no cuadra y no sabés por qué.</li>
+      </ul>
+    </div>
+    <div class="good">
+      <p class="eyebrow">Con Aragon Verdulería</p>
+      <h2 class="sec">Todo en un solo lugar</h2>
+      <ul>
+        <li>Stock al día, con alertas de mínimo y quiebre.</li>
+        <li>El sistema suma, calcula el vuelto y el margen.</li>
+        <li>Actualizás precios en segundos, de a uno o en bloque.</li>
+        <li>Arqueo por turno con la diferencia marcada al instante.</li>
+      </ul>
+    </div>
+  </section>
+
+
+  <section class="plans pad">
+    <p class="eyebrow">Planes</p>
+    <h2 class="sec">Elegí el plan de tu verdulería</h2>
+    <div class="plans__grid">
+      <div class="plan">
+        <div class="plan__n">Comercio</div><div class="plan__for">Para arrancar</div>
+        <div class="plan__p tabnum">$1.500<small> /mes</small></div>
+        <ul><li>Caja offline: venta por kilo y unidad</li><li>Apertura, arqueo y cierre de caja</li><li>Stock y mermas</li></ul>
+        <div class="lim">2 usuarios · 1 sucursal · 120 productos</div>
+      </div>
+      <div class="plan plan--hot">
+        <span class="plan__flag">Recomendado</span>
+        <div class="plan__n">Pro</div><div class="plan__for">Para la verdulería que quiere ganar más</div>
+        <div class="plan__p tabnum">$2.500<small> /mes</small></div>
+        <ul><li>Todo lo del plan Comercio</li><li>Compras y costo real por kilo</li><li>Listas de precios y remarque en bloque</li><li>Reportes de rentabilidad</li><li>Mayoristas y cuenta corriente</li></ul>
+        <div class="lim">5 usuarios · 1 sucursal · 1.000 productos</div>
+      </div>
+      <div class="plan">
+        <div class="plan__n">Full</div><div class="plan__for">Para crecer</div>
+        <div class="plan__p tabnum">$4.000<small> /mes</small></div>
+        <ul><li>Todo lo del plan Pro</li><li>Tienda online y reparto</li><li>Varias sucursales</li><li>Balanza conectada en vivo</li></ul>
+        <div class="lim">Usuarios y productos ilimitados</div>
+      </div>
+    </div>
+    <p class="plans__note">Precios en pesos uruguayos, por mes, IVA incluido. Sin permanencia: das de baja cuando quieras. Facturación electrónica (CFE): complemento opcional según tu régimen fiscal.</p>
+  </section>
+
+  <section class="steps pad">
+    <div class="step"><em>1</em><b>Pedís la demo</b><span>Te mostramos el sistema con una verdulería de ejemplo.</span></div>
+    <div class="step"><em>2</em><b>Elegís tu plan</b><span>Damos de alta tu verdulería y los usuarios de tu equipo.</span></div>
+    <div class="step"><em>3</em><b>Cargás tus productos</b><span>De a uno o todos juntos desde una planilla.</span></div>
+    <div class="step"><em>4</em><b>Empezás a vender</b><span>Desde la compu, la tablet o el celular.</span></div>
+  </section>
+
+  <section class="cta pad">
+    <div>
+      <h2>Pedí tu demo sin costo</h2>
+      <p>Escaneá el código o escribinos por WhatsApp. Te mostramos cómo funcionaría en tu verdulería.</p>
+      <div class="contact tabnum"><span>💬 092 331 784</span><span>✉️ aragontechsolutions@gmail.com</span></div>
+    </div>
+    <div class="qr"><img src="assets/qr-wa.svg" alt="QR a WhatsApp"></div>
+  </section>
+  <div class="foot pad"><span>Aragon Tech Solutions · Uruguay</span><span>Aragon Verdulería · Software para verdulerías</span></div>
+</div>
+</body></html>

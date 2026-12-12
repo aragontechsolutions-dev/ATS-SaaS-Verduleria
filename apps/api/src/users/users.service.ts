@@ -3,6 +3,7 @@ import { AuditEventTipo } from '@ats/database';
 import { PrismaService } from '../prisma/prisma.service';
 import { AuthService } from '../auth/auth.service';
 import { AuditService } from '../audit/audit.service';
+import { EntitlementsService } from '../entitlements/entitlements.service';
 import { generateTempPassword } from '../common/password.util';
 import type { CreateUserDto, UpdateUserDto } from './users.dto';
 
@@ -12,7 +13,14 @@ export class UsersService {
     private readonly prisma: PrismaService,
     private readonly auth: AuthService,
     private readonly audit: AuditService,
+    private readonly entitlements: EntitlementsService,
   ) {}
+
+  /** Verifica que el tenant pueda tener un usuario activo más según su plan. */
+  private async assertCupoUsuarios(tenantId: string) {
+    const activos = await this.prisma.membership.count({ where: { tenantId, activo: true } });
+    await this.entitlements.assertWithinLimit(tenantId, 'maxUsuarios', activos);
+  }
 
   /** Usuarios (memberships) del tenant. */
   async list(tenantId: string) {
@@ -47,6 +55,7 @@ export class UsersService {
     if (existingMembership) {
       throw new ConflictException('Ese email ya es usuario de esta verdulería');
     }
+    await this.assertCupoUsuarios(tenantId);
 
     const user = await this.prisma.user.upsert({
       where: { email },
@@ -134,6 +143,7 @@ export class UsersService {
     if (dto.role === undefined && dto.activo === undefined) {
       throw new BadRequestException('Nada para actualizar');
     }
+    if (dto.activo === true && !membership.activo) await this.assertCupoUsuarios(tenantId);
     return this.prisma.membership.update({
       where: { id: membershipId },
       data: { role: dto.role, activo: dto.activo },
