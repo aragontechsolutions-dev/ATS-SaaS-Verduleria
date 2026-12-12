@@ -47,9 +47,17 @@ de email) y las variables de entorno de Render y Vercel.
    | `DUMP_PASSPHRASE` | Una frase larga inventada por vos; cifra la copia de respaldo. Guardala. |
 
    Usá **Session pooler**, no la conexión directa: GitHub no llega por IPv6.
-6. **Ensayo sin riesgo:** Actions → *Migrar base de Supabase* → Run workflow → modo
+6. **Verificar:** Actions → *Migrar base de Supabase* → Run workflow → modo
    **verificar**. No escribe nada: comprueba los secrets, se conecta a los dos proyectos,
    lista las filas del viejo y confirma que el nuevo está vacío.
+7. **Ensayo:** mismo workflow, modo **ensayo**. Vuelca la base vieja y la restaura en
+   el proyecto nuevo **dentro de una transacción que se deshace al final**: comprueba que
+   todo entra y que las filas coinciden tabla por tabla, y el proyecto nuevo queda vacío.
+   No hace falta suspender la API. **No pases a la parte B hasta que el ensayo dé verde.**
+
+   *Nota:* el volcado de roles (`roles.sql`) se guarda en el respaldo pero no se
+   restaura: trae ajustes de roles internos de Supabase (`supabase_admin`, …) que un
+   proyecto nuevo no deja modificar, y la app no usa roles propios.
 
 ## B. El cambio (ventana de ~30 minutos, en horario de poco uso)
 
