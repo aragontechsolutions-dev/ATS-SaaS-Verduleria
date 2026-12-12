@@ -1,0 +1,167 @@
+name: Migrar base de Supabase
+
+# Copia el proyecto de Supabase viejo (São Paulo) al nuevo (EE.UU.): esquema, datos,
+# usuarios de Auth con sus contraseñas, archivos de Storage y URLs de imágenes.
+# Se corre a mano desde Actions. Procedimiento completo: docs/MIGRACION-SUPABASE.md
+#
+# Secrets del repo (Settings → Secrets and variables → Actions):
+#   OLD_DB_URL, NEW_DB_URL            cadenas "Session pooler" (puerto 5432) de cada proyecto
+#   OLD_SUPABASE_URL, NEW_SUPABASE_URL           https://<ref>.supabase.co
+#   OLD_SERVICE_ROLE_KEY, NEW_SERVICE_ROLE_KEY   clave service_role de cada proyecto
+#   DUMP_PASSPHRASE                   frase para cifrar la copia de respaldo del volcado
+
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: 'verificar = solo lectura · migrar = copia completa · solo-storage / solo-urls = reintentar ese paso'
+        type: choice
+        options: [verificar, migrar, solo-storage, solo-urls]
+        default: verificar
+      confirmacion:
+        description: 'Para "migrar" escribí MIGRAR'
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: migrar-supabase
+  cancel-in-progress: false
+
+jobs:
+  migrar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      OLD_DB_URL: ${{ secrets.OLD_DB_URL }}
+      NEW_DB_URL: ${{ secrets.NEW_DB_URL }}
+      OLD_SUPABASE_URL: ${{ secrets.OLD_SUPABASE_URL }}
+      NEW_SUPABASE_URL: ${{ secrets.NEW_SUPABASE_URL }}
+      OLD_SERVICE_ROLE_KEY: ${{ secrets.OLD_SERVICE_ROLE_KEY }}
+      NEW_SERVICE_ROLE_KEY: ${{ secrets.NEW_SERVICE_ROLE_KEY }}
+      DUMP_PASSPHRASE: ${{ secrets.DUMP_PASSPHRASE }}
+      MODO: ${{ inputs.modo }}
+      CONFIRMACION: ${{ inputs.confirmacion }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      # psql 17 (PGDG): los volcados de pg_dump recientes traen \restrict, que un psql
+      # viejo no reconoce y haría fallar la restauración.
+      - name: Instalar psql 17
+        run: |
+          sudo apt-get install -y -qq postgresql-common >/dev/null
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y >/dev/null
+          sudo apt-get install -y -qq postgresql-client-17 >/dev/null
+          echo "/usr/lib/postgresql/17/bin" >> "$GITHUB_PATH"
+
+      - name: Controles previos
+        run: |
+          set -euo pipefail
+          falta=0
+          for v in OLD_DB_URL NEW_DB_URL OLD_SUPABASE_URL NEW_SUPABASE_URL OLD_SERVICE_ROLE_KEY NEW_SERVICE_ROLE_KEY DUMP_PASSPHRASE; do
+            if [ -z "${!v}" ]; then echo "::error::Falta el secret $v"; falta=1; fi
+          done
+          [ "$falta" = 0 ] || exit 1
+          if [ "$MODO" = "migrar" ] && [ "$CONFIRMACION" != "MIGRAR" ]; then
+            echo "::error::Para migrar, escribí MIGRAR en el campo de confirmación."; exit 1
+          fi
+          OLD_HOST="${OLD_SUPABASE_URL#https://}"; OLD_HOST="${OLD_HOST%%/*}"
+          NEW_HOST="${NEW_SUPABASE_URL#https://}"; NEW_HOST="${NEW_HOST%%/*}"
+          if [ "$OLD_HOST" = "$NEW_HOST" ] || [ "$OLD_DB_URL" = "$NEW_DB_URL" ]; then
+            echo "::error::El proyecto viejo y el nuevo son el mismo. Revisá los secrets."; exit 1
+          fi
+          echo "OLD_HOST=$OLD_HOST" >> "$GITHUB_ENV"
+          echo "NEW_HOST=$NEW_HOST" >> "$GITHUB_ENV"
+          psql --version
+          echo "Origen:  $(psql "$OLD_DB_URL" -tAc 'select version()' | cut -c1-40)"
+          echo "Destino: $(psql "$NEW_DB_URL" -tAc 'select version()' | cut -c1-40)"
+          TABLAS_NUEVO=$(psql "$NEW_DB_URL" -tAc "select count(*) from information_schema.tables where table_schema='public'")
+          echo "Tablas en public del proyecto nuevo: $TABLAS_NUEVO"
+          echo "TABLAS_NUEVO=$TABLAS_NUEVO" >> "$GITHUB_ENV"
+
+      - name: Inventario del proyecto viejo
+        run: |
+          set -euo pipefail
+          psql "$OLD_DB_URL" -tA -f scripts/migracion/contar.sql > origen.txt
+          {
+            echo "### Proyecto viejo ($OLD_HOST)"
+            echo '```'; grep -v '|0$' origen.txt; echo '```'
+            echo "Tablas en public del proyecto nuevo: **$TABLAS_NUEVO** (debe ser 0 antes de migrar)"
+          } >> "$GITHUB_STEP_SUMMARY"
+          cat origen.txt
+
+      - name: Volcar el proyecto viejo
+        if: inputs.modo == 'migrar'
+        run: |
+          set -euo pipefail
+          if [ "$TABLAS_NUEVO" != "0" ]; then
+            echo "::error::El proyecto nuevo ya tiene tablas: no se migra encima. Usá un proyecto vacío."; exit 1
+          fi
+          supabase db dump --db-url "$OLD_DB_URL" -f roles.sql --role-only
+          supabase db dump --db-url "$OLD_DB_URL" -f schema.sql
+          supabase db dump --db-url "$OLD_DB_URL" -f data.sql --use-copy --data-only
+          ls -la roles.sql schema.sql data.sql
+
+      - name: Guardar copia de respaldo cifrada
+        if: inputs.modo == 'migrar'
+        run: |
+          set -euo pipefail
+          tar czf volcado.tgz roles.sql schema.sql data.sql
+          gpg --batch --yes --pinentry-mode loopback --passphrase "$DUMP_PASSPHRASE" --symmetric --cipher-algo AES256 -o volcado.tgz.gpg volcado.tgz
+          rm volcado.tgz
+
+      - uses: actions/upload-artifact@v4
+        if: inputs.modo == 'migrar'
+        with:
+          name: respaldo-supabase-${{ github.run_id }}
+          path: volcado.tgz.gpg
+          retention-days: 30
+
+      - name: Restaurar en el proyecto nuevo
+        if: inputs.modo == 'migrar'
+        run: |
+          set -euo pipefail
+          # El esquema public ya existe en un proyecto nuevo de Supabase.
+          sed -i 's/^CREATE SCHEMA public;$/CREATE SCHEMA IF NOT EXISTS public;/' schema.sql
+          psql --single-transaction --variable ON_ERROR_STOP=1 \
+            --file roles.sql --file schema.sql \
+            --command 'SET session_replication_role = replica' \
+            --file data.sql --dbname "$NEW_DB_URL"
+
+      - name: Comparar filas viejo vs nuevo
+        if: inputs.modo == 'migrar'
+        run: |
+          set -euo pipefail
+          psql "$NEW_DB_URL" -tA -f scripts/migracion/contar.sql > destino.txt
+          if diff -u origen.txt destino.txt > diferencias.txt; then
+            echo "✔ Las filas coinciden tabla por tabla." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            { echo "### ✘ Diferencias"; echo '```'; cat diferencias.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            cat diferencias.txt; echo "::error::Las filas no coinciden."; exit 1
+          fi
+
+      - name: Políticas de Storage
+        if: inputs.modo == 'migrar' || inputs.modo == 'solo-storage'
+        run: psql "$NEW_DB_URL" -v ON_ERROR_STOP=1 -q -f scripts/migracion/storage-policies.sql
+
+      - name: Copiar archivos de Storage
+        if: inputs.modo == 'migrar' || inputs.modo == 'solo-storage'
+        run: node scripts/migracion/copiar-storage.mjs | tee storage.txt && { echo "### Storage"; tail -1 storage.txt; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Reescribir URLs de imágenes al proyecto nuevo
+        if: inputs.modo == 'migrar' || inputs.modo == 'solo-urls'
+        run: |
+          set -euo pipefail
+          psql "$NEW_DB_URL" -v ON_ERROR_STOP=1 -tA -v old_host="$OLD_HOST" -v new_host="$NEW_HOST" \
+            -f scripts/migracion/reescribir-urls.sql | tee urls.txt
+          { echo "### URLs reescritas ($OLD_HOST → $NEW_HOST)"; echo '```'; tail -n +2 urls.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
