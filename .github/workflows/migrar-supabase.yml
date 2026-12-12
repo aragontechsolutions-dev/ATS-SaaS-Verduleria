@@ -14,9 +14,9 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: 'verificar = solo lectura · migrar = copia completa · solo-storage / solo-urls = reintentar ese paso'
+        description: 'verificar = solo lectura · ensayo = restaura, compara y deshace (no escribe) · migrar = copia completa · solo-storage / solo-urls = reintentar ese paso'
         type: choice
-        options: [verificar, migrar, solo-storage, solo-urls]
+        options: [verificar, ensayo, migrar, solo-storage, solo-urls]
         default: verificar
       confirmacion:
         description: 'Para "migrar" escribí MIGRAR'
@@ -101,16 +101,43 @@ jobs:
           cat origen.txt
 
       - name: Volcar el proyecto viejo
-        if: inputs.modo == 'migrar'
+        if: inputs.modo == 'migrar' || inputs.modo == 'ensayo'
         run: |
           set -euo pipefail
           if [ "$TABLAS_NUEVO" != "0" ]; then
             echo "::error::El proyecto nuevo ya tiene tablas: no se migra encima. Usá un proyecto vacío."; exit 1
           fi
+          # roles.sql va solo al respaldo: trae ajustes de roles internos de Supabase
+          # (supabase_admin, etc.) que un proyecto nuevo no deja modificar, y la app
+          # no usa roles propios.
           supabase db dump --db-url "$OLD_DB_URL" -f roles.sql --role-only
           supabase db dump --db-url "$OLD_DB_URL" -f schema.sql
-          supabase db dump --db-url "$OLD_DB_URL" -f data.sql --use-copy --data-only
+          supabase db dump --db-url "$OLD_DB_URL" -f data.sql --use-copy --data-only \
+            -x "storage.buckets_vectors" -x "storage.vector_indexes"
+          # El esquema public ya existe en un proyecto nuevo de Supabase.
+          sed -i 's/^CREATE SCHEMA public;$/CREATE SCHEMA IF NOT EXISTS public;/' schema.sql
           ls -la roles.sql schema.sql data.sql
+
+      - name: "Ensayo: restaurar, comparar y deshacer"
+        if: inputs.modo == 'ensayo'
+        run: |
+          set -euo pipefail
+          # Todo en una transacción que termina en ROLLBACK: el proyecto nuevo queda vacío.
+          psql -X -q -v ON_ERROR_STOP=1 --dbname "$NEW_DB_URL" \
+            -c 'BEGIN' -f schema.sql \
+            -c 'SET session_replication_role = replica' -f data.sql \
+            -c 'SET session_replication_role = origin' \
+            -c '\pset tuples_only on' -c '\pset format unaligned' -c '\o destino.txt' \
+            -f scripts/migracion/contar.sql -c '\o' \
+            -c 'ROLLBACK'
+          QUEDAN=$(psql "$NEW_DB_URL" -tAc "select count(*) from information_schema.tables where table_schema='public'")
+          if [ "$QUEDAN" != "0" ]; then echo "::error::El ensayo dejó $QUEDAN tablas en el proyecto nuevo."; exit 1; fi
+          if diff -u origen.txt destino.txt > diferencias.txt; then
+            echo "✔ Ensayo OK: la restauración entra completa y las filas coinciden tabla por tabla. El proyecto nuevo sigue vacío." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            { echo "### ✘ Diferencias en el ensayo"; echo '```'; cat diferencias.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            cat diferencias.txt; echo "::error::Las filas no coinciden."; exit 1
+          fi
 
       - name: Guardar copia de respaldo cifrada
         if: inputs.modo == 'migrar'
@@ -131,10 +158,8 @@ jobs:
         if: inputs.modo == 'migrar'
         run: |
           set -euo pipefail
-          # El esquema public ya existe en un proyecto nuevo de Supabase.
-          sed -i 's/^CREATE SCHEMA public;$/CREATE SCHEMA IF NOT EXISTS public;/' schema.sql
           psql --single-transaction --variable ON_ERROR_STOP=1 \
-            --file roles.sql --file schema.sql \
+            --file schema.sql \
             --command 'SET session_replication_role = replica' \
             --file data.sql --dbname "$NEW_DB_URL"
 
