@@ -107,8 +107,8 @@ mostrar 1500, 2500 y 4000.
    - **A**: solo los 3 comercios de prueba, ninguno demo.
    - **C**: solo usuarios de prueba (nunca tu usuario ni el del cliente piloto).
    - **D**: si hay imágenes, borrarlas desde Storage → bucket `landing`.
-2. Correr `02-limpieza.sql`. Las últimas tres filas tienen que decir: usuarios borrados = N,
-   comercios de prueba que quedan = 0, usuarios de prueba que quedan = 0.
+2. Correr `02-limpieza.sql` completo (sin seleccionar nada). El resultado lista los comercios
+   que quedan: ningún `prueba-…` tiene que aparecer.
 3. Comprobar en la Consola que los comercios de prueba ya no aparecen.
 
 Si el script encuentra algo raro (más de 3 comercios, uno marcado como demo, o algo
